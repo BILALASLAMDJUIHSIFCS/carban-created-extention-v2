@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExactMotion Cloner</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="ExactMotion" class="brand-icon" width="26" height="26">
+        <div>
+          <div class="brand-title">ExactMotion Cloner</div>
+          <div class="brand-sub">v2.0 · Hover, Scroll &amp; 60fps Physics</div>
+        </div>
+      </div>
+      <span id="status-pill" class="pill">IDLE</span>
+    </header>
+
+    <div id="error-box" class="error-box" hidden></div>
+
+    <section id="idle-actions" class="card">
+      <p class="hint">
+        Select any live website section, then <strong>hover</strong> elements and <strong>scroll manually</strong> (or run Auto-Scroll) to compile a deterministic 1:1 AI prompt.
+      </p>
+      <button id="btn-pick" class="btn btn-primary">
+        🎯 Pick Section &amp; Start Recording
+      </button>
+      <div class="shortcut-row">
+        <span>Pick: <kbd>Alt+Shift+E</kbd></span>
+        <span>Finish: <kbd>Alt+Shift+S</kbd></span>
+      </div>
+    </section>
+
+    <section id="recording-actions" class="card recording-card" hidden>
+      <div class="rec-banner">
+        <span class="rec-dot"></span>
+        <span>Recording Active on Current Tab</span>
+      </div>
+      <p class="hint">
+        Hover buttons/cards and scroll up &amp; down on the page, or trigger an automatic scroll sweep:
+      </p>
+      <div class="row">
+        <button id="btn-autoscroll" class="btn">⚡ Auto-Scroll Sweep</button>
+        <button id="btn-cancel" class="btn btn-danger">Cancel</button>
+      </div>
+      <button id="btn-finish" class="btn btn-primary mt-8">
+        ✓ Finish &amp; Compile AI Prompt
+      </button>
+    </section>
+
+    <section id="last-capture-section" class="card" hidden>
+      <div class="section-head">
+        <span class="section-title">Latest Compiled Capture</span>
+        <span id="last-kb" class="kb-tag">0 KB</span>
+      </div>
+      <div id="last-target" class="target-code">section</div>
+      <div id="last-stats" class="stats-line">0 scroll curves · 0 hover cascades</div>
+      <div class="row mt-8">
+        <button id="btn-copy-last" class="btn btn-primary">📋 Copy Prompt</button>
+        <button id="btn-dl-md" class="btn">⬇ .md</button>
+        <button id="btn-dl-html" class="btn">⬇ .html</button>
+      </div>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
